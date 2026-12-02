@@ -1,0 +1,68 @@
+{
+	"env": {
+		"vex_compilerPath": "${config:vexrobotics.vexcode.Cpp.Toolchain.Path}/clang/bin/clang",
+		"vex_sdkPath": "${config:vexrobotics.vexcode.Cpp.Sdk.Home}/V5/V5_20240802_15_00_00/vexv5",
+		"vex_gcc": "${vex_sdkPath}/gcc/include/c++/4.9.3",
+		"vex_sdkIncludes": [
+			"${vex_sdkPath}/clang/8.0.0/include/**",
+			"${vex_gcc}/**",
+			"${vex_gcc}/arm-none-eabi/thumb",
+			"${vex_sdkPath}/gcc/include",
+			"${vex_sdkPath}/include/**",
+			"${workspaceFolder}/include/**",
+			"${workspaceFolder}/src/**",
+			"${workspaceFolder}/include",
+			"${vex_sdkPath}/include",
+			"${vex_sdkPath}/clang/8.0.0/include",
+			"${vex_gcc}",
+			"${vex_gcc}/arm-none-eabi/armv7-ar/thumb"
+		]
+	},
+	"configurations": [
+		{
+			"name": "Win32",
+			"includePath": [
+				"${vex_sdkIncludes}"
+			],
+			"compilerPath": "${vex_compilerPath}",
+			"cStandard": "gnu99",
+			"cppStandard": "gnu++11",
+			"intelliSenseMode": "windows-clang-x86"
+		},
+		{
+			"name": "Mac",
+			"includePath": [
+				"${vex_sdkIncludes}"
+			],
+			"compilerPath": "/usr/bin/clang",
+			"compilerArgs": [
+				"--target=thumbv7-none-eabi",
+				"-march=armv7-a",
+				"-mfpu=neon",
+				"-mfloat-abi=softfp",
+				"-fshort-enums",
+				"-U__INT32_TYPE__",
+				"-U__UINT32_TYPE__",
+				"-D__INT32_TYPE__=long",
+				"-D__UINT32_TYPE__=unsigned long"
+			],
+			"defines": [
+				"VexV5"
+			],
+			"cStandard": "gnu99",
+			"cppStandard": "gnu++11",
+			"intelliSenseMode": "macos-clang-arm"
+		},
+		{
+			"name": "Linux",
+			"includePath": [
+				"${vex_sdkIncludes}"
+			],
+			"compilerPath": "",
+			"cStandard": "gnu99",
+			"cppStandard": "gnu++11",
+			"intelliSenseMode": "linux-clang-x86"
+		}
+	],
+	"version": 4
+}
