@@ -1,6 +1,6 @@
 # 50168A: JAR v1.2.0 migration
 
-This project migrates your High Stakes code to JAR-Template **v1.2.0**, with English comments.
+This project migrates the High Stakes code to JAR-Template **v1.2.0**, with English comments.
 It is a separate copy; the original project in Downloads is unchanged.
 
 **The chassis uses six drive motors, an IMU on PORT21, and one sideways tracking wheel on PORT7.**
