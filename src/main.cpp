@@ -440,7 +440,8 @@ static void run_test_auton() {
   // Short countdown so you can step back from the robot.
   for (int s = 3; s > 0; --s) {
     Brain.Screen.clearScreen();
-    Brain.Screen.printAt(10, 30, "AUTON TEST: %s", auton_menu::names[test_auton_index]);
+    // bool arg picks the right printAt overload (a const char* arg here is ambiguous).
+    Brain.Screen.printAt(10, 30, true, "AUTON TEST: %s", auton_menu::names[test_auton_index]);
     Brain.Screen.printAt(10, 60, "Starting in %d... stand clear", s);
     Brain.Screen.render();
     wait(1, sec);
